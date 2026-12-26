@@ -1,0 +1,867 @@
+{
+  "meta": {
+    "brand": "麦穗房",
+    "task": "ClawHunt 14196 · 参考设计复刻·设计稿像素级复刻·中等",
+    "source": "reference/index.html 经 CDP 在当前 Chrome（Emulation.setDeviceMetricsOverride, DPR=1）实测 getBoundingClientRect / getComputedStyle",
+    "measuredAt": "2026-12-26",
+    "tolerance_px": 2
+  },
+  "board": {
+    "desktop": {
+      "width": 1440,
+      "height": 2520,
+      "container": 960,
+      "side": 240,
+      "nav_h": 76,
+      "footer_bar_h": 40
+    },
+    "mobile": {
+      "width": 390,
+      "height": 1702,
+      "container": 390,
+      "gutter": 20,
+      "content": 350,
+      "drawer_viewport": 844
+    }
+  },
+  "states": {
+    "default": {
+      "url": "index.html",
+      "desktop": "1440×2520",
+      "mobile": "390×1702",
+      "expect": {
+        "selected": "五谷",
+        "total": "合计 ¥168（五谷 ×1）",
+        "faq_open": 0
+      }
+    },
+    "tier-yihe-qty2": {
+      "url": "?tier=yihe&qty=2",
+      "desktop": "1440×2520",
+      "states_png": "assets/design/states/desktop-1440-tier-yihe-qty2.png",
+      "expect": {
+        "selected": "一合",
+        "total": "合计 ¥196（一合 ×2）",
+        "select": "yihe"
+      }
+    },
+    "faq-open": {
+      "url": "?faq=3&tier=mancang",
+      "desktop": "1440×2557",
+      "states_png": "assets/design/states/desktop-1440-faq-open.png",
+      "expect": {
+        "selected": "满仓",
+        "faq_open": 3,
+        "faq_h": 336.1
+      }
+    },
+    "form-errors": {
+      "url": "?form=errors",
+      "desktop": "1440×2539",
+      "states_png": "assets/design/states/desktop-1440-form-errors.png",
+      "expect": {
+        "errors": [
+          "请填写 2–20 个字的称呼",
+          "请填写 11 位有效手机号",
+          "数量需在 1–20 之间"
+        ],
+        "reserve_h": 283
+      }
+    },
+    "form-success": {
+      "url": "?form=success",
+      "desktop": "1440×2520",
+      "states_png": "assets/design/states/desktop-1440-form-success.png",
+      "expect": {
+        "hint": "预订已登记（示例）：五谷 × 1 盒，合计 ¥168",
+        "success": true
+      }
+    },
+    "mobile-drawer": {
+      "url": "?drawer=1",
+      "mobile": "390×844",
+      "states_png": "assets/design/states/mobile-390-drawer.png",
+      "expect": {
+        "menu_expanded": "true",
+        "drawer_hidden": false
+      }
+    }
+  },
+  "sections": [
+    {
+      "key": "announce",
+      "name": "公告条",
+      "spec": [
+        "S1.1",
+        "S1.2"
+      ],
+      "desktop": {
+        "y": 0,
+        "h": 40
+      },
+      "mobile": {
+        "y": 0,
+        "h": 44
+      }
+    },
+    {
+      "key": "nav",
+      "name": "顶栏导航",
+      "spec": [
+        "S1.1",
+        "S1.4"
+      ],
+      "desktop": {
+        "y": 40,
+        "h": 76
+      },
+      "mobile": {
+        "y": 44,
+        "h": 60
+      }
+    },
+    {
+      "key": "hero",
+      "name": "主视觉",
+      "spec": [
+        "S1.1",
+        "S1.3"
+      ],
+      "desktop": {
+        "y": 116,
+        "h": 480
+      },
+      "mobile": {
+        "y": 104,
+        "h": 300
+      }
+    },
+    {
+      "key": "tiers",
+      "name": "礼盒三档",
+      "spec": [
+        "S1.1",
+        "S1.6"
+      ],
+      "desktop": {
+        "y": 596,
+        "h": 560
+      },
+      "mobile": {
+        "y": 404,
+        "h": 360
+      }
+    },
+    {
+      "key": "contents",
+      "name": "内含风物",
+      "spec": [
+        "S1.1",
+        "S1.4"
+      ],
+      "desktop": {
+        "y": 1156,
+        "h": 340
+      },
+      "mobile": {
+        "y": 764,
+        "h": 200
+      }
+    },
+    {
+      "key": "timeline",
+      "name": "节气时间线",
+      "spec": [
+        "S1.1",
+        "S1.2"
+      ],
+      "desktop": {
+        "y": 1496,
+        "h": 220
+      },
+      "mobile": {
+        "y": 964,
+        "h": 150
+      }
+    },
+    {
+      "key": "reviews",
+      "name": "口碑评价",
+      "spec": [
+        "S1.1",
+        "S1.5"
+      ],
+      "desktop": {
+        "y": 1716,
+        "h": 240
+      },
+      "mobile": {
+        "y": 1114,
+        "h": 120
+      }
+    },
+    {
+      "key": "faq",
+      "name": "常见问题",
+      "spec": [
+        "S1.1",
+        "S1.5"
+      ],
+      "desktop": {
+        "y": 1956,
+        "h": 300
+      },
+      "mobile": {
+        "y": 1234,
+        "h": 190.7
+      }
+    },
+    {
+      "key": "reserve",
+      "name": "预订表单与页脚",
+      "spec": [
+        "S1.1",
+        "S2.6"
+      ],
+      "desktop": {
+        "y": 2256,
+        "h": 264
+      },
+      "mobile": {
+        "y": 1424.7,
+        "h": 277
+      }
+    }
+  ],
+  "components": {
+    "container": {
+      "desktop": {
+        "x": 240,
+        "y": 40,
+        "w": 960,
+        "h": 75
+      },
+      "mobile": {
+        "x": 0,
+        "y": 44,
+        "w": 390,
+        "h": 59
+      }
+    },
+    "logo": {
+      "desktop": {
+        "x": 240,
+        "y": 57.1,
+        "w": 123.8,
+        "h": 40.8
+      },
+      "mark": {
+        "x": 240,
+        "y": 60.5,
+        "w": 34,
+        "h": 34
+      },
+      "mobile": {
+        "x": 20,
+        "y": 56.5,
+        "w": 110.8,
+        "h": 34
+      }
+    },
+    "nav_links": {
+      "count": 5,
+      "desktop": [
+        {
+          "x": 629,
+          "y": 55.8,
+          "w": 60,
+          "h": 43.5
+        },
+        {
+          "x": 721,
+          "y": 55.8,
+          "w": 60,
+          "h": 43.5
+        },
+        {
+          "x": 813,
+          "y": 55.8,
+          "w": 75,
+          "h": 43.5
+        },
+        {
+          "x": 920,
+          "y": 55.8,
+          "w": 60,
+          "h": 43.5
+        },
+        {
+          "x": 1012,
+          "y": 55.8,
+          "w": 60,
+          "h": 43.5
+        }
+      ],
+      "mobile_display": "none"
+    },
+    "nav_cta": {
+      "desktop": {
+        "x": 1104,
+        "y": 57.5,
+        "w": 96,
+        "h": 40
+      },
+      "mobile_display": "none"
+    },
+    "menu_toggle": {
+      "desktop_display": "none",
+      "mobile": {
+        "x": 326,
+        "y": 51.5,
+        "w": 44,
+        "h": 44
+      }
+    },
+    "hero": {
+      "desktop": {
+        "eyebrow": {
+          "x": 240,
+          "y": 172.9,
+          "w": 440,
+          "h": 22.1
+        },
+        "title": {
+          "x": 240,
+          "y": 211,
+          "w": 440,
+          "h": 127.7
+        },
+        "lead": {
+          "x": 240,
+          "y": 358.6,
+          "w": 440,
+          "h": 54.4
+        },
+        "cta": {
+          "x": 240,
+          "y": 445,
+          "w": 154,
+          "h": 48
+        },
+        "ghost": {
+          "x": 406,
+          "y": 445,
+          "w": 156,
+          "h": 48
+        },
+        "trust": {
+          "x": 240,
+          "y": 517,
+          "w": 440,
+          "h": 22.1
+        },
+        "art": {
+          "x": 820,
+          "y": 166,
+          "w": 380,
+          "h": 380
+        },
+        "stamp": {
+          "x": 1108.2,
+          "y": 232,
+          "w": 75.8,
+          "h": 32.4
+        }
+      },
+      "mobile": {
+        "title": {
+          "x": 20,
+          "y": 165.1,
+          "w": 350,
+          "h": 75.5
+        },
+        "lead": {
+          "x": 20,
+          "y": 248.6,
+          "w": 350,
+          "h": 40.3
+        },
+        "cta": {
+          "x": 20,
+          "y": 300.9,
+          "w": 110,
+          "h": 36
+        },
+        "ghost": {
+          "x": 138,
+          "y": 300.9,
+          "w": 112,
+          "h": 36
+        },
+        "trust": {
+          "x": 20,
+          "y": 348.9,
+          "w": 350,
+          "h": 20.4
+        },
+        "art_display": "none"
+      }
+    },
+    "tier_card": {
+      "count": 3,
+      "desktop": {
+        "w": 304,
+        "h": 328,
+        "gap": 24,
+        "x": [
+          240,
+          568,
+          896
+        ],
+        "first_y": 778.9,
+        "featured_badge": {
+          "x": 773.1,
+          "y": 767.9,
+          "w": 73.9,
+          "h": 24
+        }
+      },
+      "mobile": {
+        "w": 350,
+        "h": 76,
+        "gap": 6,
+        "x": 20,
+        "first_y": 493.2
+      }
+    },
+    "content_item": {
+      "count": 6,
+      "desktop": {
+        "w": 304,
+        "h": 92,
+        "cols": 3,
+        "col_gap": 16,
+        "row_gap": 16
+      },
+      "mobile": {
+        "w": 171,
+        "h": 40,
+        "cols": 2,
+        "col_gap": 8,
+        "row_gap": 8
+      }
+    },
+    "timeline_node": {
+      "count": 4,
+      "desktop": {
+        "w": 216,
+        "h": 96,
+        "cols": 4,
+        "gap": 32,
+        "x": [
+          240,
+          488,
+          736,
+          984
+        ]
+      },
+      "mobile": {
+        "w": 171,
+        "h": 44,
+        "cols": 2,
+        "col_gap": 8,
+        "row_gap": 8
+      }
+    },
+    "review_card": {
+      "count": 3,
+      "desktop": {
+        "w": 304,
+        "h": 120,
+        "cols": 3,
+        "gap": 24
+      },
+      "mobile": {
+        "w": 350,
+        "h": 74,
+        "layout": "横向滑动 scroll-snap",
+        "gap": 8,
+        "visible": 1
+      }
+    },
+    "faq_item": {
+      "count": 6,
+      "desktop": {
+        "w": 472,
+        "h": 56,
+        "cols": 2,
+        "col_gap": 16,
+        "row_gap": 8,
+        "trigger_h": 54
+      },
+      "mobile": {
+        "w": 350,
+        "h": 22,
+        "cols": 1,
+        "row_gap": 0
+      }
+    },
+    "reserve_field": {
+      "count": 4,
+      "desktop": {
+        "w": 220,
+        "h": 48,
+        "x": [
+          240,
+          486.7,
+          733.3,
+          980
+        ],
+        "label_h": 18,
+        "label_gap": 4
+      },
+      "mobile": {
+        "w": 171,
+        "h": 36,
+        "cols": 2,
+        "col_gap": 8,
+        "row_gap": 6
+      }
+    },
+    "stepper": {
+      "desktop": {
+        "w": 220,
+        "h": 48,
+        "btn_w": 40
+      },
+      "mobile": {
+        "w": 171,
+        "h": 36,
+        "btn_w": 28
+      }
+    },
+    "cta_button": {
+      "nav_desktop": "96×40",
+      "hero_desktop": "154×48 / ghost 156×48",
+      "reserve_submit_desktop": "260×48",
+      "hero_mobile": "110×36 / ghost 112×36",
+      "reserve_submit_mobile": "169×36"
+    },
+    "reserve_footer": {
+      "desktop": {
+        "h": 40,
+        "y": 2480
+      },
+      "mobile": {
+        "h": 36,
+        "y": 1665.7
+      }
+    }
+  },
+  "typography": {
+    "desktop": {
+      "hero_title": {
+        "family": "display",
+        "size": "56px",
+        "lineHeight": "1.14",
+        "weight": 700
+      },
+      "sec_title": {
+        "family": "display",
+        "size": "36px",
+        "lineHeight": "1.25",
+        "weight": 700
+      },
+      "sec_title_md": {
+        "family": "display",
+        "size": "28px",
+        "lineHeight": "1.25",
+        "weight": 700
+      },
+      "reserve_title": {
+        "family": "display",
+        "size": "28px",
+        "lineHeight": "1.25",
+        "weight": 700
+      },
+      "tier_amount": {
+        "family": "sans",
+        "size": "40px",
+        "weight": 700,
+        "numeric": "tabular-nums"
+      },
+      "body": {
+        "family": "sans",
+        "size": "16px",
+        "lineHeight": "1.7"
+      },
+      "small": {
+        "family": "sans",
+        "size": "14px"
+      },
+      "announce": {
+        "family": "sans",
+        "size": "13px"
+      },
+      "faq_q": {
+        "family": "sans",
+        "size": "15px",
+        "weight": 600
+      },
+      "field_error": {
+        "family": "sans",
+        "size": "12px",
+        "lineHeight": "16px",
+        "color": "danger"
+      },
+      "footer_bar": {
+        "family": "sans",
+        "size": "12px",
+        "color": "border on footer_bg"
+      }
+    },
+    "mobile": {
+      "hero_title": {
+        "size": "32px",
+        "lineHeight": "1.18"
+      },
+      "sec_title": {
+        "size": "22px"
+      },
+      "sec_title_md": {
+        "size": "17px",
+        "lineHeight": "22px"
+      },
+      "reserve_title": {
+        "size": "18px",
+        "lineHeight": "24px"
+      },
+      "body_lead": {
+        "size": "13px",
+        "lineHeight": "1.55"
+      },
+      "tier_amount": {
+        "size": "22px"
+      },
+      "faq_q": {
+        "size": "12px"
+      },
+      "input": {
+        "size": "12px",
+        "height": "36px"
+      }
+    }
+  },
+  "contrast": {
+    "standard": "WCAG 2.1 相对亮度公式",
+    "min_ratio": 4.6,
+    "pairs": [
+      {
+        "fg": "ink",
+        "bg": "bg",
+        "fgHex": "#2B2118",
+        "bgHex": "#FBF7EF",
+        "ratio": 14.74,
+        "aa": true,
+        "largeAA": true,
+        "usage": "正文 / 标题 on 页面底色"
+      },
+      {
+        "fg": "ink",
+        "bg": "surface",
+        "fgHex": "#2B2118",
+        "bgHex": "#FFFFFF",
+        "ratio": 15.75,
+        "aa": true,
+        "largeAA": true,
+        "usage": "正文 on 卡片"
+      },
+      {
+        "fg": "ink",
+        "bg": "surface_alt",
+        "fgHex": "#2B2118",
+        "bgHex": "#F6EEE2",
+        "ratio": 13.68,
+        "aa": true,
+        "largeAA": true,
+        "usage": "正文 on 米色区块"
+      },
+      {
+        "fg": "ink_muted",
+        "bg": "bg",
+        "fgHex": "#6F6255",
+        "bgHex": "#FBF7EF",
+        "ratio": 5.53,
+        "aa": true,
+        "largeAA": true,
+        "usage": "辅助文字 on 页面底色"
+      },
+      {
+        "fg": "ink_muted",
+        "bg": "surface",
+        "fgHex": "#6F6255",
+        "bgHex": "#FFFFFF",
+        "ratio": 5.91,
+        "aa": true,
+        "largeAA": true,
+        "usage": "辅助文字 / 占位符 on 卡片"
+      },
+      {
+        "fg": "ink_muted",
+        "bg": "surface_alt",
+        "fgHex": "#6F6255",
+        "bgHex": "#F6EEE2",
+        "ratio": 5.13,
+        "aa": true,
+        "largeAA": true,
+        "usage": "辅助文字 on 米色区块"
+      },
+      {
+        "fg": "primary_strong",
+        "bg": "bg",
+        "fgHex": "#8A3D1B",
+        "bgHex": "#FBF7EF",
+        "ratio": 7.11,
+        "aa": true,
+        "largeAA": true,
+        "usage": "eyebrow / 链接 hover on 底色"
+      },
+      {
+        "fg": "primary_strong",
+        "bg": "surface",
+        "fgHex": "#8A3D1B",
+        "bgHex": "#FFFFFF",
+        "ratio": 7.6,
+        "aa": true,
+        "largeAA": true,
+        "usage": "档位标签 / 时间线日期 on 卡片"
+      },
+      {
+        "fg": "primary_strong",
+        "bg": "surface_alt",
+        "fgHex": "#8A3D1B",
+        "bgHex": "#F6EEE2",
+        "ratio": 6.6,
+        "aa": true,
+        "largeAA": true,
+        "usage": "档位标签 on 米色区块"
+      },
+      {
+        "fg": "primary",
+        "bg": "bg",
+        "fgHex": "#B4552A",
+        "bgHex": "#FBF7EF",
+        "ratio": 4.6,
+        "aa": true,
+        "largeAA": true,
+        "usage": "数字编号 / 星级 on 底色"
+      },
+      {
+        "fg": "primary",
+        "bg": "surface",
+        "fgHex": "#B4552A",
+        "bgHex": "#FFFFFF",
+        "ratio": 4.91,
+        "aa": true,
+        "largeAA": true,
+        "usage": "星级 / 正文小字 on 卡片"
+      },
+      {
+        "fg": "surface",
+        "bg": "primary",
+        "fgHex": "#FFFFFF",
+        "bgHex": "#B4552A",
+        "ratio": 4.91,
+        "aa": true,
+        "largeAA": true,
+        "usage": "主按钮文字 on 主色"
+      },
+      {
+        "fg": "surface",
+        "bg": "primary_strong",
+        "fgHex": "#FFFFFF",
+        "bgHex": "#8A3D1B",
+        "ratio": 7.6,
+        "aa": true,
+        "largeAA": true,
+        "usage": "特色档位卡文字 on 深主色"
+      },
+      {
+        "fg": "surface",
+        "bg": "ink",
+        "fgHex": "#FFFFFF",
+        "bgHex": "#2B2118",
+        "ratio": 15.75,
+        "aa": true,
+        "largeAA": true,
+        "usage": "公告条文字 on 墨色"
+      },
+      {
+        "fg": "accent",
+        "bg": "ink",
+        "fgHex": "#C99A2E",
+        "bgHex": "#2B2118",
+        "ratio": 6.11,
+        "aa": true,
+        "largeAA": true,
+        "usage": "角标「最受欢迎」文字 on 琥珀"
+      },
+      {
+        "fg": "ink",
+        "bg": "accent",
+        "fgHex": "#2B2118",
+        "bgHex": "#C99A2E",
+        "ratio": 6.11,
+        "aa": true,
+        "largeAA": true,
+        "usage": "特色档位 CTA 文字 on 琥珀"
+      },
+      {
+        "fg": "border",
+        "bg": "footer_bg",
+        "fgHex": "#E6D8C4",
+        "bgHex": "#2B2118",
+        "ratio": 11.24,
+        "aa": true,
+        "largeAA": true,
+        "usage": "页脚文字 / 链接 on 深色页脚"
+      },
+      {
+        "fg": "surface",
+        "bg": "footer_bg",
+        "fgHex": "#FFFFFF",
+        "bgHex": "#2B2118",
+        "ratio": 15.75,
+        "aa": true,
+        "largeAA": true,
+        "usage": "页脚 hover 文字 on 深色页脚"
+      },
+      {
+        "fg": "danger",
+        "bg": "surface",
+        "fgHex": "#B3261E",
+        "bgHex": "#FFFFFF",
+        "ratio": 6.54,
+        "aa": true,
+        "largeAA": true,
+        "usage": "表单错误文字 on 卡片"
+      },
+      {
+        "fg": "success",
+        "bg": "surface",
+        "fgHex": "#4F7A4A",
+        "bgHex": "#FFFFFF",
+        "ratio": 4.98,
+        "aa": true,
+        "largeAA": true,
+        "usage": "预订成功提示 on 卡片"
+      }
+    ]
+  },
+  "notes": [
+    "桌面画板 9 段高度之和 = 2520（40+76+480+560+340+220+240+300+264），整页无纵向滚动留白、无横向滚动。",
+    "移动画板默认态 9 段高度之和 = 1702（44+60+300+360+200+150+120+190.7+277），scrollWidth=390。",
+    "移动端区块高度 ≥ 桌面设计的最小高度：FAQ 展开、表单错误出现时页面自然增高（faq-open 2557、form-errors 2539）。",
+    "状态图均由参考实现经 URL 参数渲染：?tier= ?qty= ?faq= ?form= ?drawer=；答题者无需实现这些参数，但实现相同交互应得到一致画面。"
+  ]
+}
