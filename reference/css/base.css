@@ -1,0 +1,134 @@
+/* 麦穗房 · 复刻题包 —— 基础层（重置、排版、布局原语、可访问性）
+   只允许引用 tokens.css 中的自定义属性；禁止出现字面色值。 */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--ms-color-bg);
+  color: var(--ms-color-ink);
+  font-family: var(--ms-font-family-sans);
+  font-size: var(--ms-font-size-body);
+  line-height: var(--ms-font-line-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, p, ul, ol, figure, blockquote, dl, dd {
+  margin: 0;
+  padding: 0;
+}
+
+ul, ol {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+svg {
+  display: block;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ms-color-primary-strong);
+  outline-offset: 2px;
+}
+
+.container {
+  width: 960px;
+  margin: 0 auto;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--ms-space-4);
+  top: calc(var(--ms-space-1) * -12);
+  z-index: 60;
+  padding: var(--ms-space-2) var(--ms-space-4);
+  border-radius: var(--ms-radius-pill);
+  background: var(--ms-color-ink);
+  color: var(--ms-color-surface);
+  font-size: var(--ms-font-size-small);
+  transition: top var(--ms-space-2) ease;
+}
+
+.skip-link:focus {
+  top: var(--ms-space-3);
+}
+
+/* 章节骨架：桌面 9 段高度之和 = 2520（与 assets/design/measurements.json 一致） */
+.announce { height: 40px; }
+.site-header { height: 76px; }
+.hero { height: 480px; }
+.tiers { height: 560px; }
+.contents { height: 340px; }
+.timeline { height: 220px; }
+.reviews { height: 240px; }
+.faq { min-height: 300px; }
+.reserve { min-height: 264px; }
+
+@media (max-width: 959px) {
+  .container {
+    width: 100%;
+    padding: 0 var(--ms-space-5);
+  }
+
+  /* 移动端 9 段高度之和 = 1620 */
+  .announce { height: 44px; }
+  .site-header { height: 60px; }
+  .hero { height: 300px; }
+  .tiers { height: 360px; }
+  .contents { height: 200px; }
+  .timeline { height: 150px; }
+  .reviews { height: 120px; }
+  .faq { min-height: 186px; }
+  .reserve { min-height: 200px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

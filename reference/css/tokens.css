@@ -1,0 +1,52 @@
+/* 麦穗房 · 秋分节气礼盒预售落地页 —— 设计令牌（唯一来源）
+   与 assets/tokens/tokens.json 一一对应：color 12 + font 8 + space 10 + radius 5 + shadow 3 = 38。
+   除本文件外，其他样式表禁止出现字面色值。 */
+:root {
+  /* color · 12 */
+  --ms-color-bg: #FBF7EF;
+  --ms-color-surface: #FFFFFF;
+  --ms-color-surface-alt: #F6EEE2;
+  --ms-color-ink: #2B2118;
+  --ms-color-ink-muted: #6F6255;
+  --ms-color-primary: #B4552A;
+  --ms-color-primary-strong: #8A3D1B;
+  --ms-color-accent: #C99A2E;
+  --ms-color-border: #E6D8C4;
+  --ms-color-success: #4F7A4A;
+  --ms-color-danger: #B3261E;
+  --ms-color-footer-bg: #2B2118;
+
+  /* font · 8 */
+  --ms-font-family-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+  --ms-font-family-display: "Songti SC", "STSong", "SimSun", serif;
+  --ms-font-size-display: 56px;
+  --ms-font-size-h2: 36px;
+  --ms-font-size-h3: 22px;
+  --ms-font-size-body: 16px;
+  --ms-font-size-small: 14px;
+  --ms-font-line-body: 1.7;
+
+  /* space · 10 */
+  --ms-space-1: 4px;
+  --ms-space-2: 8px;
+  --ms-space-3: 12px;
+  --ms-space-4: 16px;
+  --ms-space-5: 20px;
+  --ms-space-6: 24px;
+  --ms-space-7: 32px;
+  --ms-space-8: 40px;
+  --ms-space-9: 48px;
+  --ms-space-10: 64px;
+
+  /* radius · 5 */
+  --ms-radius-sm: 6px;
+  --ms-radius-md: 12px;
+  --ms-radius-lg: 20px;
+  --ms-radius-pill: 999px;
+  --ms-radius-circle: 50%;
+
+  /* shadow · 3 */
+  --ms-shadow-card: 0 2px 8px rgba(43, 33, 24, 0.06);
+  --ms-shadow-hover: 0 8px 24px rgba(43, 33, 24, 0.12);
+  --ms-shadow-none: none;
+}
